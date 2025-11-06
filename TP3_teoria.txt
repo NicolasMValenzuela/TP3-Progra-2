@@ -1,0 +1,19 @@
+¿Cómo hacer para que el grafo sea dirigido?
+
+En este caso específico, podría lograr que el grafo sea dirigido eliminando uno de los métodos agregarVecino para que el nodo conozca y pueda recorrer de origen a destino pero no al revés
+
+Actual
+
+nodoDestino.agregarVecino(nodoOrigen);
+nodoOrigen.agregarVecino(nodoDestino);
+
+Modificado
+
+nodoOrigen.agregarVecino(nodoDestino);
+
+Donde queda solo una implicancia de aristas, si viajas al destino no podés volver por la misma ruta, lo que también genera que la matriz de adyacencia también sea dirigida
+
+¿Se puede recorrer igual?
+
+Como poder se puede, es decir, el los algoritmos seguirán funcionando pero no de la misma manera ya que cambia el resultado del recorrido. Por ejemplo si estoy en un vecindario con origen en el nodo 1 y mis vecinos son 2 y 3, puedo ir de 1-->2 o 1-->3. En cambio si ahora esto parado sobre 2 y mi único destino es 3, (2-->3) esto es posible, pero (2-->1) no ya que no existe una arista de regreso a 1
+
